@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Проверить статус заявки{% endblock %}
+{% block content %}
+  <h1 class="h1">Проверка статуса заявки</h1>
+  <p class="lead">Введите номер телефона, указанный при оформлении заявки, чтобы узнать её статус.</p>
+  
+  <div class="panel">
+    {% if error %}
+      <div class="errors">
+        {{ error }}
+      </div>
+    {% endif %}
+    
+    <form method="get" class="form">
+      <label>
+        <span>Ваш телефон</span>
+        <input type="tel" name="phone" value="{{ phone|default:'' }}" required placeholder="+7...">
+      </label>
+      
+      <button class="btn btn-primary" type="submit">Проверить</button>
+    </form>
+  </div>
+  
+  {% if application %}
+    <div class="mt20 panel success">
+      <h2>Ваша заявка найдена</h2>
+      
+      <table class="table">
+        <tr>
+          <th>Оборудование:</th>
+          <td>{{ application.equipment.title }}</td>
+        </tr>
+        <tr>
+          <th>ФИО:</th>
+          <td>{{ application.full_name }}</td>
+        </tr>
+        <tr>
+          <th>Телефон:</th>
+          <td>{{ application.phone }}</td>
+        </tr>
+        <tr>
+          <th>Дата начала:</th>
+          <td>{{ application.start_date|date:"d.m.Y" }}</td>
+        </tr>
+        <tr>
+          <th>Срок аренды:</th>
+          <td>{{ application.rent_days }} дн.</td>
+        </tr>
+        <tr>
+          <th>Статус:</th>
+          <td>
+            <span class="status-badge status-new">Новая</span>
+          </td>
+        </tr>
+        <tr>
+          <th>Дата подачи:</th>
+          <td>{{ application.created_at|date:"d.m.Y H:i" }}</td>
+        </tr>
+        {% if application.comment %}
+        <tr>
+          <th>Комментарий:</th>
+          <td>{{ application.comment }}</td>
+        </tr>
+        {% endif %}
+      </table>
+      
+      <div class="mt20">
+        <p><strong>Что дальше?</strong></p>
+        <p>Наш менеджер свяжется с вами в ближайшее время для подтверждения заявки и уточнения деталей получения оборудования.</p>
+      </div>
+      
+      <div class="mt20">
+        <a class="btn btn-ghost" href="/equipment/">Вернуться в каталог</a>
+        <a class="btn btn-ghost" href="/contacts/">Связаться с нами</a>
+      </div>
+    </div>
+  {% elif phone %}
+    <div class="mt20 panel info">
+      <p>Заявок с таким телефоном пока не найдено. Проверьте правильность ввода номера или оформите новую заявку.</p>
+      <a class="btn btn-primary" href="/equipment/">Перейти в каталог</a>
+    </div>
+  {% else %}
+    <div class="mt20 panel info">
+      <h3>Как проверить статус?</h3>
+      <ol>
+        <li>Введите номер телефона, который вы указывали при оформлении заявки</li>
+        <li>Нажмите кнопку «Проверить»</li>
+        <li>Вы увидите информацию о вашей последней заявке</li>
+      </ol>
+    </div>
+  {% endif %}
+{% endblock %}

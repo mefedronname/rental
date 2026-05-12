@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Контакты{% endblock %}
+{% block content %}
+  <h1 class="h1">Контакты</h1>
+  
+  <div class="contacts-grid">
+    <div class="contact-card">
+      <h2>Адрес офиса</h2>
+      <p>г. Москва, ул. Примерная, д. 10, офис 25</p>
+    </div>
+    
+    <div class="contact-card">
+      <h2>Телефоны</h2>
+      <p>+7 (999) 123-45-67 — Отдел аренды</p>
+      <p>+7 (999) 123-45-68 — Техническая поддержка</p>
+    </div>
+    
+    <div class="contact-card">
+      <h2>Email</h2>
+      <p>info@sew-rental.ru — Общие вопросы</p>
+      <p>support@sew-rental.ru — Техподдержка</p>
+    </div>
+    
+    <div class="contact-card">
+      <h2>Режим работы</h2>
+      <p>Пн-Пт: 9:00 — 18:00</p>
+      <p>Сб: 10:00 — 15:00</p>
+      <p>Вс: Выходной</p>
+    </div>
+  </div>
+  
+  <div class="mt20">
+    <h2>Напишите нам</h2>
+    <form class="form" method="post">
+      <label>
+        <span>Ваше имя</span>
+        <input name="name" required>
+      </label>
+      
+      <label>
+        <span>Email</span>
+        <input type="email" name="email" required>
+      </label>
+      
+      <label>
+        <span>Сообщение</span>
+        <textarea name="message" rows="5" required></textarea>
+      </label>
+      
+      <button class="btn btn-primary" type="submit">Отправить сообщение</button>
+    </form>
+  </div>
+{% endblock %}
