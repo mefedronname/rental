@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Заявка{% endblock %}
+{% block content %}
+  <h1 class="h1">Заявка на аренду</h1>
+
+  <div class="panel">
+    <div class="muted">Оборудование: <b>{{ equipment.title }}</b></div>
+
+    {% if errors %}
+      <div class="errors">
+        <ul>
+          {% for e in errors %}
+            <li>{{ e }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    <form method="post" class="form">
+      <label>
+        <span>Имя и фамилия</span>
+        <input name="full_name" value="{{ form.full_name|default:'' }}" required>
+      </label>
+
+      <label>
+        <span>Телефон</span>
+        <input name="phone" value="{{ form.phone|default:'' }}" required placeholder="+7...">
+      </label>
+
+      <div class="row gap">
+        <label>
+          <span>Дата начала</span>
+          <input type="date" name="start_date" value="{{ form.start_date|default:today }}" required>
+        </label>
+
+        <label>
+          <span>Количество дней</span>
+          <input type="number" min="1" name="rent_days" value="{{ form.rent_days|default:'3' }}" required>
+        </label>
+      </div>
+
+      <label>
+        <span>Комментарий (необязательно)</span>
+        <textarea name="comment" rows="4" placeholder="Например, нужен оверлок для трикотажа...">{{ form.comment|default:'' }}</textarea>
+      </label>
+
+      <button class="btn btn-primary" type="submit">Отправить заявку</button>
+    </form>
+  </div>
+{% endblock %}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Аренда швейного оборудования{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container row">
+      <a class="logo" href="/">Швейная аренда</a>
+      <nav class="nav">
+        <a href="/equipment/">Каталог</a>
+        <a href="/about/">О нас</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      © {{ now|default:"2026" }} Аренда швейного оборудования
+    </div>
+  </footer>
+</body>
+</html>

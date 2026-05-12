@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Главная{% endblock %}
+{% block content %}
+  <h1 class="h1">Аренда швейного оборудования</h1>
+  <p class="lead">Выберите технику — оставьте заявку на аренду.</p>
+
+  <section class="grid">
+    {% for item in equipment %}
+      <a class="card" href="/equipment/{{ item.id }}/">
+        {% if item.image %}
+          <img class="card-img" src="/static/images/{{ item.image }}" alt="{{ item.title }}">
+        {% endif %}
+        <div class="card-body">
+          <div class="card-title">{{ item.title }}</div>
+          <div class="card-sub">от {{ item.price_per_day }} ₽ / день</div>
+        </div>
+      </a>
+    {% endfor %}
+  </section>
+
+  <div class="mt20">
+    <a class="btn" href="/equipment/">Перейти в каталог</a>
+  </div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ equip.title }}{% endblock %}
+{% block content %}
+  <div class="details">
+    {% if equip.image %}
+      <img class="details-img" src="/static/images/{{ equip.image }}" alt="{{ equip.title }}">
+    {% endif %}
+
+    <div class="details-body">
+      <h1 class="h1 m0">{{ equip.title }}</h1>
+      <div class="price">Цена: <b>{{ equip.price_per_day }} ₽</b> / день</div>
+
+      {% if equip.description %}
+        <p class="text">{{ equip.description }}</p>
+      {% endif %}
+
+      <a class="btn btn-primary" href="/equipment/{{ equip.id }}/apply/">Оставить заявку</a>
+      <a class="btn btn-ghost" href="/equipment/">Назад</a>
+    </div>
+  </div>
+{% endblock %}
